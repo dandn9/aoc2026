@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+
+# AoC asks that puzzle inputs not be committed; examples are fine.
+inputs/day??.txt

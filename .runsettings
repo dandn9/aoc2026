@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <RunConfiguration>
+    <EnvironmentVariables>
+      <!-- The test output panel can't render ANSI colours; Dumpify (Spectre.Console) honours this. -->
+      <NO_COLOR>1</NO_COLOR>
+    </EnvironmentVariables>
+  </RunConfiguration>
+</RunSettings>

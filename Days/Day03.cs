@@ -1,27 +1,22 @@
 
-using DomainFunc = System.Func<Vec2, string, System.Collections.Generic.IEnumerable<Vec2>>;
+using DomainFunc = System.Func<Vec2, int, System.Collections.Generic.IEnumerable<Vec2>>;
 
 public static class Day03
 {
     [Expect(Example = new[] { 1, 1, 2, 2, 5, 30 }, Real = 275)]
     public static long Part1(string input)
-        => IterateMap(input, BuildTreeMap(input), Domain1);
+        => IterateMap(MapSize(input), BuildTreeMap(input), Domain1);
 
-    [Expect(Example = new[] { 1, 1, 1, 196, 5, 6 })]
+    [Expect(Example = new[] { 1, 1, 1, 196, 5, 6 }, Real = 906)]
     public static long Part2(string input)
-        => IterateMap(input, BuildTreeMap(input), Domain2);
+        => IterateMap(MapSize(input), BuildTreeMap(input), Domain2);
 
 
-    private static long IterateMap(string input, HashSet<Vec2> treeMap, DomainFunc domainFunc)
-    =>
+    private static long IterateMap(int size, HashSet<Vec2> treeMap, DomainFunc domainFunc)
+    => treeMap.Sum(v => CountRectangles(size, treeMap, v, domainFunc));
 
-        Enumerable.Range(0, MapSize(input) - 1).Aggregate(0L, (c, y) =>
-            c + Enumerable.Range(0, MapSize(input) - 1).Sum(x => CountRectangles(input, treeMap, new(x, y), domainFunc)));
-
-    private static long CountRectangles(string input, HashSet<Vec2> treeMap, Vec2 start, DomainFunc func) =>
-    func(start, input).Sum(p2 => ContainsRectangle(start, p2, treeMap));
-
-
+    private static long CountRectangles(int size, HashSet<Vec2> treeMap, Vec2 start, DomainFunc func) =>
+    func(start, size).Sum(p2 => ContainsRectangle(start, p2, treeMap));
 
     private static int ContainsRectangle(Vec2 p1, Vec2 p2, HashSet<Vec2> treeMap)
     {
@@ -36,11 +31,11 @@ public static class Day03
 
 
 
-    private static DomainFunc Domain1 = (start, input) => Enumerable.Sequence(start.X + 1, MapSize(input), 1).Select(nx => new Vec2(nx, start.Y));
+    private static DomainFunc Domain1 = (start, size) => Enumerable.Sequence(start.X + 1, size, 1).Select(nx => new Vec2(nx, start.Y));
     // Look for P2 also below P1
-    private static readonly DomainFunc Domain2 = (start, input) => Domain1(start, input)
+    private static readonly DomainFunc Domain2 = (start, size) => Domain1(start, size)
                                                                     .Concat(
                                                                     Enumerable
-                                                                    .Sequence(start.Y + 1, MapSize(input), 1)
-                                                                    .SelectMany(y => Enumerable.Range(0, MapSize(input)).Select(x => new Vec2(x, y))).Where(p => p.X > start.X));
+                                                                    .Sequence(start.Y + 1, size, 1)
+                                                                    .SelectMany(y => Enumerable.Range(0, size).Select(x => new Vec2(x, y))).Where(p => p.X > start.X));
 }
